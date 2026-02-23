@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Writing{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <div class="page-hero-inner">
+        <p class="page-eyebrow">Writing</p>
+        <h1>Articles & Write-ups</h1>
+        <p class="page-subtitle">Essays, tutorials, and project post-mortems I've published across the web.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="article-list full-list">
+        {% for article in articles %}
+        <a href="{{ article.url }}" target="_blank" class="article-row reveal">
+            <div class="article-meta">
+                <span class="article-date">{{ article.date }}</span>
+                <span class="article-pub">{{ article.publication }}</span>
+            </div>
+            <div class="article-body">
+                <h3 class="article-title">{{ article.title }}</h3>
+                <p class="article-summary">{{ article.summary }}</p>
+                <div class="project-tags">
+                    {% for tag in article.tags %}
+                    <span class="tag">{{ tag }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            <span class="article-arrow">↗</span>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

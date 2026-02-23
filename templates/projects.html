@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Projects{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <div class="page-hero-inner">
+        <p class="page-eyebrow">Portfolio</p>
+        <h1>Projects</h1>
+        <p class="page-subtitle">A selection of things I've built, shipped, and learned from.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="project-gallery">
+        {% for project in projects %}
+        <div class="gallery-card reveal">
+            <div class="gallery-card-header">
+                <div>
+                    <span class="project-category">{{ project.category }}</span>
+                    <span class="project-year">{{ project.year }}</span>
+                </div>
+                <div class="gallery-card-actions">
+                    {% if project.github_url %}
+                    <a href="{{ project.github_url }}" target="_blank" class="icon-link" title="GitHub">⌥ Code</a>
+                    {% endif %}
+                    {% if project.article_url %}
+                    <a href="{{ project.article_url }}" target="_blank" class="icon-link" title="Article">✍ Write-up</a>
+                    {% endif %}
+                </div>
+            </div>
+
+            <h2 class="gallery-title">{{ project.title }}</h2>
+            <p class="gallery-description">{{ project.description }}</p>
+
+            <div class="project-tags">
+                {% for tag in project.tags %}
+                <span class="tag">{{ tag }}</span>
+                {% endfor %}
+            </div>
+
+            <a href="/projects/{{ project.id }}" class="btn btn-outline btn-sm">Full Case Study →</a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

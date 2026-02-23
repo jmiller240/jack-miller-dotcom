@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}{{ resume.name }} — Portfolio{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+    <h1 class="hero-name">{{ resume.name }}</h1>
+    <p class="hero-title-text">{{ resume.title }}</p>
+    <p class="hero-summary">{{ resume.summary }}</p>
+    <div class="hero-cta">
+        <a href="/projects" class="btn btn-primary">View My Work</a>
+        <a href="/resume" class="btn btn-outline">Résumé</a>
+    </div>
+    <div class="hero-scroll-hint">↓</div>
+</section>
+
+<!-- FEATURED PROJECTS -->
+<section class="section">
+    <div class="section-header">
+        <h2 class="section-title">Featured Projects</h2>
+        <a href="/projects" class="section-link">All projects →</a>
+    </div>
+    <div class="project-grid">
+        {% for project in projects %}
+        <a href="/projects/{{ project.id }}" class="project-card">
+            <div class="project-card-top">
+                <span class="project-category">{{ project.category }}</span>
+                <span class="project-year">{{ project.year }}</span>
+            </div>
+            <h3 class="project-name">{{ project.title }}</h3>
+            <p class="project-summary">{{ project.summary }}</p>
+            <div class="project-tags">
+                {% for tag in project.tags %}
+                <span class="tag">{{ tag }}</span>
+                {% endfor %}
+            </div>
+            <span class="project-cta">Read more →</span>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- RECENT WRITING -->
+<section class="section section-dark">
+    <div class="section-header">
+        <h2 class="section-title">Recent Writing</h2>
+        <a href="/articles" class="section-link">All articles →</a>
+    </div>
+    <div class="article-list">
+        {% for article in articles %}
+        <a href="{{ article.url }}" target="_blank" class="article-row">
+            <div class="article-meta">
+                <span class="article-date">{{ article.date }}</span>
+                <span class="article-pub">{{ article.publication }}</span>
+            </div>
+            <div class="article-body">
+                <h3 class="article-title">{{ article.title }}</h3>
+                <p class="article-summary">{{ article.summary }}</p>
+            </div>
+            <span class="article-arrow">↗</span>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- CONTACT STRIP -->
+<section class="contact-strip">
+    <h2>Let's Connect</h2>
+    <p>I'm always happy to chat about interesting problems, collaborations, or new roles.</p>
+    <a href="mailto:{{ resume.email }}" class="btn btn-primary">Say Hello</a>
+</section>
+
+{% endblock %}

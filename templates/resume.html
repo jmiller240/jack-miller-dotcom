@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Résumé — {{ resume.name }}{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <div class="page-hero-inner">
+        <p class="page-eyebrow">Résumé</p>
+        <h1>{{ resume.name }}</h1>
+        <p class="page-subtitle">{{ resume.title }}</p>
+        <div class="resume-contact-bar">
+            <a href="mailto:{{ resume.email }}">{{ resume.email }}</a>
+            <a href="https://{{ resume.github }}" target="_blank">{{ resume.github }}</a>
+            <a href="https://{{ resume.linkedin }}" target="_blank">{{ resume.linkedin }}</a>
+        </div>
+    </div>
+</section>
+
+<div class="resume-body">
+
+    <!-- SUMMARY -->
+    <section class="resume-section">
+        <h2 class="resume-section-title">Summary</h2>
+        <p class="resume-summary-text">{{ resume.summary }}</p>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="resume-section">
+        <h2 class="resume-section-title">Skills</h2>
+        <div class="skills-grid">
+            {% for skill in resume.skills %}
+            <span class="skill-chip">{{ skill }}</span>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="resume-section">
+        <h2 class="resume-section-title">Experience</h2>
+        {% for job in resume.experience %}
+        <div class="resume-entry">
+            <div class="resume-entry-header">
+                <div>
+                    <h3 class="entry-role">{{ job.role }}</h3>
+                    <span class="entry-company">{{ job.company }}</span>
+                </div>
+                <span class="entry-period">{{ job.period }}</span>
+            </div>
+            <ul class="entry-bullets">
+                {% for bullet in job.bullets %}
+                <li>{{ bullet }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endfor %}
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="resume-section">
+        <h2 class="resume-section-title">Education</h2>
+        {% for edu in resume.education %}
+        <div class="resume-entry">
+            <div class="resume-entry-header">
+                <div>
+                    <h3 class="entry-role">{{ edu.degree }}</h3>
+                    <span class="entry-company">{{ edu.school }}</span>
+                </div>
+                <span class="entry-period">{{ edu.year }}</span>
+            </div>
+        </div>
+        {% endfor %}
+    </section>
+
+    <div class="resume-download-bar">
+        <p>Want a PDF copy?</p>
+        <a href="mailto:{{ resume.email }}?subject=Résumé Request" class="btn btn-primary">Request PDF →</a>
+    </div>
+
+</div>
+
+{% endblock %}
